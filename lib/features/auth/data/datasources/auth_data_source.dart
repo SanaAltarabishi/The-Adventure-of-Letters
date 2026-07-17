@@ -15,3 +15,17 @@ abstract class AuthDataSource {
     required String avatarCode,
   });
 }
+//todo :
+/*
+the new model needs ;
+JSON
+{
+  "id": 1,
+  "email": "ahmed@example.com",
+  "password": "$2y$10$eF...",
+  "role": "parent", //todo add these  3:
+  "created_at": "2026-01-15 10:00:00",
+  "updated_at": "2026-07-15 18:30:00"
+}
+
+*/
