@@ -69,7 +69,7 @@ class CustomBottomNavBar extends StatelessWidget {
 
     return GestureDetector(
       onTap: () => onTap(index),
-      behavior: HitTestBehavior.opaque,
+   //   behavior: HitTestBehavior.opaque,
       child: Container(
      //   duration: const Duration(milliseconds: 250),
     //    curve: Curves.easeInOut,
@@ -92,11 +92,11 @@ class CustomBottomNavBar extends StatelessWidget {
                   ),
                 ]
               : const [
-                  BoxShadow(
-                    color: Color.fromARGB(21, 115, 110, 120),
-                    blurRadius: 8,
-                    offset: Offset(0, 3),
-                  ),
+                  // BoxShadow(
+                  //   color: Color.fromARGB(21, 115, 110, 120),
+                  //   blurRadius: 8,
+                  //   offset: Offset(0, 3),
+                  // ),
                 ],
         ),
         child: Column(

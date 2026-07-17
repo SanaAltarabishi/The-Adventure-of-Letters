@@ -2,7 +2,7 @@ import 'package:equatable/equatable.dart';
 import '../../domain/entities/child.dart';
 import '../../domain/entities/parent.dart';
 
-enum AuthStatus { initial, loading, success, failure }
+enum AuthStatus { initial, loading, success, failure, unauthenticated }
 
 class AuthState extends Equatable {
   const AuthState({
@@ -34,10 +34,5 @@ class AuthState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [
-        status,
-        parent,
-        lastCreatedChild,
-        errorMessage,
-      ];
+  List<Object?> get props => [status, parent, lastCreatedChild, errorMessage];
 }

@@ -121,6 +121,28 @@ class AuthCubit extends Cubit<AuthState> {
   // ── Session Expired من الـ DioClient ──────────
   Future<void> handleSessionExpired() async {
     await _sessionManager.clearSession();
-    emit(const AuthState(status: AuthStatus.initial));
+
+    emit(
+      const AuthState(
+        status: AuthStatus.unauthenticated,
+        errorMessage: 'Session expired',
+      ),
+    );
+  }
+
+  //_________________________________________
+  Future<void> checkSession() async {
+    if (!_sessionManager.isLoggedIn) {
+      emit(const AuthState(status: AuthStatus.unauthenticated));
+      return;
+    }
+
+    final savedParent = _sessionManager.getSavedParent();
+    if (savedParent == null) {
+      emit(const AuthState(status: AuthStatus.unauthenticated));
+      return;
+    }
+
+    emit(AuthState(status: AuthStatus.success, parent: savedParent));
   }
 }

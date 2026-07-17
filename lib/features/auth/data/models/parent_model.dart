@@ -8,7 +8,6 @@ class ParentModel extends Parent {
     super.children = const [],
   });
 
-
   factory ParentModel.fromJson(Map<String, dynamic> json) {
     final childrenJson = json['children_list'] as List<dynamic>? ?? [];
     return ParentModel(
@@ -19,4 +18,10 @@ class ParentModel extends Parent {
           .toList(),
     );
   }
+
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'token': token,
+    'children_list': children.map((c) => (c as ChildModel).toJson()).toList(),
+  };
 }

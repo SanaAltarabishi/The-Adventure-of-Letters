@@ -4,6 +4,7 @@ import 'package:kids_app/core/routes/app_router.dart';
 import 'core/di/service_locator.dart';
 import 'core/session/session_manager.dart';
 import 'core/theme/app_theme.dart';
+import 'features/auth/presentation/cubit/auth_cubit.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,14 +23,15 @@ class _KinderConnectAppState extends State<KinderConnectApp> {
   @override
   void initState() {
     super.initState();
-    sl<SessionManager>().onSessionExpired.listen((_) {
+    sl<SessionManager>().onSessionExpired.listen((_) async {
+      await sl<AuthCubit>().handleSessionExpired();
       final context =
           AppRouter.router.routerDelegate.navigatorKey.currentContext;
+
       if (context != null && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('انتهت الجلسة، الرجاء تسجيل الدخول مجدداً'),
-            behavior: SnackBarBehavior.floating,
           ),
         );
       }

@@ -82,7 +82,7 @@ class _LoginViewState extends State<_LoginView> {
                     context.go(AppRoutes.addChild, extra: state.parent!.id);
 
                   case AuthEntryDestination.parentalGate:
-                    context.go(AppRoutes.selectChild, extra: state.parent!);
+                    context.go(AppRoutes.parentalGate, extra: state.parent!);
                 }
               } else if (state.status == AuthStatus.failure) {
                 ScaffoldMessenger.of(context).showSnackBar(

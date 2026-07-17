@@ -30,15 +30,6 @@ class AppRouter {
       final authState = _authCubit.state;
       final currentPath = state.uri.path;
 
-      final publicRoutes = [
-        //   AppRoutes.splash,
-        AppRoutes.login,
-        AppRoutes.register,
-      ];
-
-      final isPublicRoute = publicRoutes.contains(currentPath);
-
-      // لسا loading — ما تعمل redirect
       if (authState.status == AuthStatus.initial ||
           authState.status == AuthStatus.loading) {
         return null;
@@ -47,13 +38,26 @@ class AppRouter {
       final isAuthenticated =
           authState.status == AuthStatus.success && authState.parent != null;
 
-      if (!isAuthenticated && !isPublicRoute) {
-        return AppRoutes.login;
-      }
+      final isLoggedOut =
+          authState.status == AuthStatus.unauthenticated ||
+          authState.status == AuthStatus.failure;
 
-      if (isAuthenticated && currentPath == AppRoutes.login) {
-        return AppRoutes.splash;
-      }
+      final publicRoutes = [
+        AppRoutes.splash,
+        AppRoutes.login,
+        AppRoutes.register,
+      ];
+
+      final isPublicRoute = publicRoutes.contains(currentPath);
+
+      if (isLoggedOut && !isPublicRoute) return AppRoutes.login;
+      if (isLoggedOut && currentPath == AppRoutes.splash)
+        return AppRoutes.login;
+
+      //  ما نعمل redirect للـ parentalGate من هون
+      // لأن الـ redirect ما بيقدر يمرر extra
+      if (isAuthenticated && currentPath == AppRoutes.splash) return null;
+      if (isAuthenticated && currentPath == AppRoutes.login) return null;
 
       return null;
     },
@@ -102,13 +106,8 @@ class AppRouter {
         },
       ),
       GoRoute(
-        path: AppRoutes.selectChild,
-        name: 'select-child',
-        // builder: (context, state) {
-        //   // نستقبل قائمة الأطفال
-        //   final parent = state.extra as Parent;
-        //   return ParentalGatePage(parent: parent);
-        // },
+        path: AppRoutes.parentalGate,
+        name: 'parental-gate',
         pageBuilder: (context, state) {
           final parent = state.extra as Parent;
           return CustomTransitionPage(

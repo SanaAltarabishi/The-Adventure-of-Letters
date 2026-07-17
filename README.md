@@ -1,17 +1,115 @@
 # kids_app
 
-A new Flutter project.
 
-## Getting Started
+                         APP STARTS
+                             |
+                             ↓
+                  Flutter Native Splash
+              (flutter_native_splash image)
+                             |
+                             ↓
+                    Flutter initializes
+                             |
+                             ↓
+                      main.dart
+                             |
+                             ↓
+              setupServiceLocator()
+                             |
+                             ↓
+                  AuthCubit is created
+                             |
+                             ↓
+                    GoRouter starts
+                             |
+                             ↓
+                    initialLocation
+                     = AppRoutes.splash
+                             |
+                             ↓
+                      SplashScreen
+                             |
+                             ↓
+                  Check authentication
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+------------------------------------------------------------
+## Scenario 1: New user (no token):
+SplashScreen
+      |
+      ↓
+AuthCubit checks SessionManager
+      |
+      ↓
+SessionManager.isLoggedIn == false
+      |
+      ↓
+AuthCubit emits:
+AuthStatus.failure
+      |
+      ↓
+GoRouter redirect()
+      |
+      ↓
+Login/Register
+------------------------------------------------------------
+## Scenario 2: Existing parent (valid token):
+SplashScreen
+      |
+      ↓
+SessionManager finds:
+token exists
+parent_id exists
+      |
+      ↓
+AuthCubit loads Parent
+      |
+      ↓
+AuthStatus.success
+parent != null
+      |
+      ↓
+GoRouter redirect()
+      |
+      ↓
+ParentalGatePage
+----------------------------------------------------------
+## Token expires (401) :
+User is in RemedialBoardPage
+          |
+          ↓
+API request
+          |
+          ↓
+Backend responds:
+401 Unauthorized
+          |
+          ↓
+DioClient catches 401
+          |
+          ↓
+SessionManager.forceLogoutDueToSessionExpiry()
+          |
+          ↓
+clear token
+remove parent_id
+          |
+          ↓
+onSessionExpired stream fires
+          |
+          ↓
+main.dart listener
+          |
+          ↓
+AuthCubit.handleSessionExpired()
+          |
+          ↓
+emit(AuthStatus.failure)
+          |
+          ↓
+GoRouterRefreshStream detects change
+          |
+          ↓
+redirect()
+          |
+          ↓
+LoginPage

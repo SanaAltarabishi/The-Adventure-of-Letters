@@ -30,6 +30,7 @@ class AuthRepositoryImpl implements AuthRepository {
       await _sessionManager.saveSession(
         token: parent.token,
         parentId: parent.id,
+        parent: parent,
       );
       return Right(parent);
     } catch (e) {
@@ -52,6 +53,7 @@ class AuthRepositoryImpl implements AuthRepository {
       await _sessionManager.saveSession(
         token: parent.token,
         parentId: parent.id,
+        parent: parent,
       );
       return Right(parent);
     } catch (e) {

@@ -42,6 +42,7 @@ dependencies:
   flutter_bloc: ^9.1.1
   go_router: ^17.3.0
   dartz: ^0.10.1
+  flutter_native_splash: ^2.4.8
 
 dev_dependencies:
   flutter_test:
@@ -106,3 +107,14 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+flutter_native_splash:
+  color: "#ffffff"
+  #image: assets/icons/logo.png
+  fullscreen: true
+
+  android_12:
+    color: "#ffffff"
+  #  image: assets/icons/logo.png
+   # icon_background_color: "#B8D9F0"
+
+  web: false
